@@ -31,7 +31,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<script>try{var t=localStorage.getItem('mw-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script>try{var t=localStorage.getItem('mw-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('anim');setTimeout(function(){if(!window.anime)document.documentElement.classList.remove('anim')},3000)}</script>
 <style>
 /* Kind: service (a person is hired). Look: Manan's own palette, ink #02070A, sky #0297DE, coral #FC734D, on flat warm-white grounds; Bricolage Grotesque over IBM Plex Sans; soft radius. No effects: logos, real tool icons and real case-study covers carry the pictures. */
 :root{
@@ -146,8 +147,8 @@ main>section>.wrap{flex:1;display:flex;flex-direction:column}
 .row dt{font:500 11.5px/2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .row dd{margin:0}
 .metric{text-align:right}
-.metric b{display:inline;font:800 clamp(40px,4.4vw,60px)/1 var(--display);letter-spacing:-.03em;background:linear-gradient(var(--mark),var(--mark)) 0 88%/0 38% no-repeat;transition:background-size .9s cubic-bezier(.2,.7,.2,1);padding:0 4px}
-.metric.lit b{background-size:100% 38%}
+.metric b{display:inline;font:800 clamp(40px,4.4vw,60px)/1 var(--display);letter-spacing:-.03em;background:linear-gradient(var(--mark),var(--mark)) 0 88%/100% 38% no-repeat;padding:0 4px;font-variant-numeric:tabular-nums}
+.anim .metric b{background-size:0% 38%}
 .metric span{display:block;margin-top:6px;color:var(--muted);font-size:15px;line-height:1.35}
 
 /* experience */
@@ -213,8 +214,8 @@ main>section>.wrap{flex:1;display:flex;flex-direction:column}
 #contact .wrap{justify-content:center}
 #contact h2{max-width:900px}
 #contact .lede{margin-top:20px;font-size:clamp(17px,1.4vw,20px);color:var(--ink-2);max-width:640px}
-.mail{display:inline-block;margin-top:clamp(32px,6vh,56px);font:800 clamp(26px,5.4vw,72px)/1.05 var(--display);letter-spacing:-.03em;text-decoration:none;color:var(--ink);overflow-wrap:anywhere;background:linear-gradient(var(--coral),var(--coral)) 0 100%/0 6px no-repeat;padding-bottom:8px;transition:background-size 1s cubic-bezier(.2,.7,.2,1),color .2s}
-.mail.lit{background-size:100% 6px}
+.mail{display:inline-block;margin-top:clamp(32px,6vh,56px);font:800 clamp(26px,5.4vw,72px)/1.05 var(--display);letter-spacing:-.03em;text-decoration:none;color:var(--ink);overflow-wrap:anywhere;background:linear-gradient(var(--coral),var(--coral)) 0 100%/100% 6px no-repeat;padding-bottom:8px;transition:color .2s}
+.anim .mail{background-size:0% 6px}
 .mail:hover{color:var(--coral-ink)}
 #contact .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
 #contact .small{margin-top:22px;color:var(--muted);font-size:15px}
@@ -224,16 +225,9 @@ main>section>.wrap{flex:1;display:flex;flex-direction:column}
 footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
-/* hero entrance, once */
-@media (prefers-reduced-motion:no-preference){
-  .js [data-enter]>*{opacity:0;transform:translateY(14px);animation:enter .7s cubic-bezier(.2,.7,.2,1) forwards}
-  .js [data-enter]>*:nth-child(2){animation-delay:.08s}
-  .js [data-enter]>*:nth-child(3){animation-delay:.16s}
-  .js [data-enter]>*:nth-child(4){animation-delay:.24s}
-  .js .hero>.id-card{opacity:0;transform:translateY(14px);animation:enter .8s .2s cubic-bezier(.2,.7,.2,1) forwards}
-}
-@keyframes enter{to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.metric b{background-size:100% 38%}.mail{background-size:100% 6px}}
+/* motion runs on anime.js; until it plays, the hero waits hidden (only when motion is allowed) */
+.anim [data-enter]>*,.anim .hero>.id-card,.anim .id-card .logo{opacity:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 
 /* tablet */
 @media (max-width:1080px){
@@ -526,7 +520,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-document.documentElement.classList.add('js');
 (function(){
   var root=document.documentElement, header=document.getElementById('header');
   /* theme */
@@ -549,10 +542,7 @@ document.documentElement.classList.add('js');
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
     document.querySelectorAll('main>section').forEach(function(s){io.observe(s)});
-    /* the two moments: launch figures get marked, the email gets underlined */
-    var mo=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('lit');mo.unobserve(e.target)}})},{threshold:.6});
-    document.querySelectorAll('.metric,.mail').forEach(function(m){mo.observe(m)});
-  } else document.querySelectorAll('.metric,.mail').forEach(function(m){m.classList.add('lit')});
+  }
   /* copy email */
   var toast=document.getElementById('toast');
   document.getElementById('copyEmail').addEventListener('click',function(){
@@ -569,6 +559,34 @@ document.documentElement.classList.add('js');
     if(typeof gtag==='function')gtag('event',ev,p);
     if(typeof plausible==='function')plausible(ev,{props:p});
   },true);
+})();
+</script>
+<script src="js/anime.min.js"></script>
+<script>
+/* Motion, all on anime.js: the hero enters once, then two moments (launch figures count up and get marked; the email gets underlined). Nothing else moves on scroll. */
+(function(){
+  var root=document.documentElement;
+  if(!window.anime||!root.classList.contains('anim'))return;
+  var ease='easeOutExpo';
+  anime.timeline({easing:ease})
+    .add({targets:'[data-enter]>*',opacity:[0,1],translateY:[18,0],duration:900,delay:anime.stagger(90)})
+    .add({targets:'.hero>.id-card',opacity:[0,1],translateY:[24,0],duration:900},'-=750')
+    .add({targets:'.id-card .logo',opacity:[0,1],scale:[.94,1],duration:650,delay:anime.stagger(55,{grid:[3,2],from:'first'})},'-=650');
+
+  function countUp(m){
+    var b=m.querySelector('b'), txt=b.textContent, p=txt.match(/^([^\d]*)([\d.]+)(.*)$/);
+    anime({targets:b,backgroundSize:['0% 38%','100% 38%'],duration:900,delay:350,easing:'easeOutQuart'});
+    if(!p)return;
+    var dec=(p[2].split('.')[1]||'').length, o={v:0}, end=parseFloat(p[2]);
+    b.setAttribute('aria-label',txt);
+    anime({targets:o,v:end,duration:1400,easing:ease,update:function(){b.textContent=p[1]+o.v.toFixed(dec)+p[3]},complete:function(){b.textContent=txt}});
+  }
+  function underline(el){anime({targets:el,backgroundSize:['0% 6px','100% 6px'],duration:1200,easing:'easeInOutQuart'})}
+  var els=[].slice.call(document.querySelectorAll('.metric,.mail'));
+  function play(el){el.classList.contains('mail')?underline(el):countUp(el)}
+  if(!('IntersectionObserver' in window)){root.classList.remove('anim');return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){play(e.target);io.unobserve(e.target)}})},{threshold:.6});
+  els.forEach(function(el){io.observe(el)});
 })();
 </script>
 </body>
