@@ -18,6 +18,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="img/avatar.png">
+<link rel="preload" href="img/avatar.webp" as="image" type="image/webp">
 <!-- Privacy-friendly analytics by Plausible -->
 <script async src="https://plausible.io/js/pa-ej1EjGizKzLMyUEo2mvBZ.js"></script>
 <script>
@@ -28,12 +29,17 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BJLVP2WBJ0"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-BJLVP2WBJ0');</script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{var t=localStorage.getItem('mw-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('anim');setTimeout(function(){if(!window.anime)document.documentElement.classList.remove('anim')},3000)}</script>
 <style>
+@font-face{font-family:"Bricolage Grotesque";src:url(fonts/bricolage-latin.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Sans";src:url(fonts/plex-sans-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Sans";src:url(fonts/plex-sans-ext-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+20B9}
+@font-face{font-family:"IBM Plex Sans";src:url(fonts/plex-sans-500.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"IBM Plex Sans";src:url(fonts/plex-sans-600.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"IBM Plex Mono";src:url(fonts/plex-mono-500.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
 /* Kind: service (a person is hired). Look: Manan's own palette, ink #02070A, sky #0297DE, coral #FC734D, on flat warm-white grounds; Bricolage Grotesque over IBM Plex Sans; soft radius. No effects: logos, real tool icons and real case-study covers carry the pictures. */
 :root{
   --bg:#FBFAF8; --surface:#FFFFFF; --sunk:#F2F0EC; --ink:#02070A; --ink-2:#3A4146; --muted:#5E666C; --line:#E3E0DA;
@@ -65,7 +71,12 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.02em;margin
 h1{font-size:clamp(38px,5.2vw,74px);line-height:1;font-weight:800}
 h2{font-size:clamp(32px,4.2vw,56px);line-height:1.05}
 h3{font-size:clamp(20px,1.8vw,24px);line-height:1.2}
-p{margin:0}
+p{margin:0;text-wrap:pretty}
+.nw{white-space:nowrap}
+dd,li{text-wrap:pretty}
+::selection{background:var(--coral);color:#02070A}
+html{caret-color:var(--coral);accent-color:var(--sky)}
+a{text-underline-offset:3px}
 .wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gut)}
 .label{font:500 12px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:var(--r-s);text-decoration:none;font-weight:600}
@@ -118,7 +129,7 @@ main>section>.wrap{flex:1;display:flex;flex-direction:column}
 /* hero */
 #top{min-height:calc(100svh - var(--nav));padding-block:clamp(32px,6vh,72px)}
 .hero{flex:1;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.85fr);gap:clamp(32px,5vw,72px);align-items:center}
-.hero .where{display:flex;align-items:center;gap:10px;margin-bottom:24px;font-weight:500;color:var(--ink-2)}
+.hero .where{display:flex;align-items:center;gap:10px;margin-top:28px;font-weight:500;color:var(--ink-2)}
 .dot{width:9px;height:9px;border-radius:50%;background:#1DB954;box-shadow:0 0 0 4px color-mix(in srgb,#1DB954 22%,transparent)}
 .hero h1 .hl{color:var(--sky)}
 .hero .sub{margin-top:24px;font-size:clamp(17px,1.35vw,20px);line-height:1.55;color:var(--ink-2);max-width:600px}
@@ -200,14 +211,14 @@ main>section>.wrap{flex:1;display:flex;flex-direction:column}
 .award{padding:24px 26px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start}
 .award+.award{margin-top:16px}
 .place{font:800 15px/1.1 var(--display);background:var(--ink);color:var(--bg);padding:10px 12px;border-radius:var(--r-s);text-align:center;min-width:104px}
-.award h4{font:700 19px/1.25 var(--display);margin:0 0 6px}
+.award h4{font:700 clamp(20px,1.8vw,24px)/1.2 var(--display);margin:0 0 6px;text-wrap:balance}
 .award p{color:var(--ink-2);font-size:15.5px}
 .award .tl{display:inline-flex;align-items:center;min-height:44px;font-size:15px}
 .peer{display:flex;flex-wrap:wrap;gap:4px 22px}
 .school{padding:24px 26px;display:flex;gap:20px;align-items:center}
 .school+.school{margin-top:16px}
 .school .logo{width:132px;height:60px;flex:none}
-.school b{display:block;font:700 19px/1.25 var(--display)}
+.school b{display:block;font:700 20px/1.25 var(--display);text-wrap:balance}
 .school span{color:var(--muted);font-size:15px}
 
 /* contact close */
@@ -280,7 +291,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <a class="skip" href="#main">Skip to content</a>
 <header class="top" id="header">
   <div class="wrap">
-    <a class="who" href="#top" aria-label="Manan Wason, back to top"><img src="img/avatar.png" alt="" width="36" height="36"><span>Manan Wason</span></a>
+    <a class="who" href="#top" aria-label="Manan Wason, back to top"><img src="img/avatar.webp" alt="" width="36" height="36"><span>Manan Wason</span></a>
     <nav class="nav" aria-label="Sections">
       <a href="#launches">Launches</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#cases">Case studies</a><a href="#awards">Awards</a><a href="#contact">Contact</a>
     </nav>
@@ -307,24 +318,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="wrap">
       <div class="hero">
         <div data-enter>
-          <p class="where"><span class="dot" aria-hidden="true"></span>Bengaluru, India · open to PM roles</p>
           <h1 id="h1">Product manager for <span class="hl">customer data</span> and 0→1 platforms</h1>
           <p class="sub">Five years in product and engineering at Indofast Energy, Vista and Verizon. I scaled an enterprise customer data platform, shipped personalization across NA, EU and ANZ, and built platforms from zero.</p>
           <div class="acts">
             <a class="btn btn-main" href="Manan_Wason_CV.pdf" download data-ev="cv_download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download CV</a>
             <a class="btn btn-alt" href="mailto:mananwason2601@gmail.com" data-ev="email_click">Email Manan</a>
           </div>
+          <p class="where"><span class="dot" aria-hidden="true"></span>Bengaluru, India · open to PM roles</p>
         </div>
         <div class="card id-card">
-          <div class="me"><img src="img/avatar.png" alt="Illustrated portrait of Manan Wason" width="84" height="84"><div><b>Manan Wason</b><span>Product Manager, Indofast Energy</span></div></div>
+          <div class="me"><img src="img/avatar.webp" alt="Illustrated portrait of Manan Wason" width="84" height="84"><div><b>Manan Wason</b><span>Product Manager, Indofast Energy</span></div></div>
           <p class="label">Worked and studied at</p>
           <div class="logos">
-            <div class="logo full bk"><img src="img/ie.png" alt="Indofast Energy" width="253" height="112"></div>
-            <div class="logo"><img src="img/vi.png" alt="Vista" width="676" height="112"></div>
-            <div class="logo full bk"><img src="img/vz.png" alt="Verizon" width="369" height="112"></div>
-            <div class="logo"><img src="img/dr.png" alt="Dr. Reddy's Laboratories" width="350" height="112"></div>
-            <div class="logo full pu"><img src="img/sp.png" alt="SPJIMR" width="253" height="112"></div>
-            <div class="logo"><img src="img/srm.png" alt="SRM Institute of Science and Technology" width="275" height="112"></div>
+            <div class="logo full bk"><img src="img/ie.webp" alt="Indofast Energy" width="253" height="112"></div>
+            <div class="logo"><img src="img/vi.webp" alt="Vista" width="676" height="112"></div>
+            <div class="logo full bk"><img src="img/vz.webp" alt="Verizon" width="369" height="112"></div>
+            <div class="logo"><img src="img/dr.webp" alt="Dr. Reddy's Laboratories" width="350" height="112"></div>
+            <div class="logo full pu"><img src="img/sp.webp" alt="SPJIMR" width="253" height="112"></div>
+            <div class="logo"><img src="img/srm.webp" alt="SRM Institute of Science and Technology" width="275" height="112"></div>
           </div>
         </div>
       </div>
@@ -339,27 +350,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       </div>
       <div class="ledger">
         <article class="row">
-          <div class="co"><div class="logo full bk"><img src="img/ie.png" alt="Indofast Energy" width="253" height="112" loading="lazy"></div><span class="label">2026 · India</span></div>
+          <div class="co"><div class="logo full bk"><img src="img/ie.webp" alt="Indofast Energy" width="253" height="112" loading="lazy"></div><span class="label">2026 · India</span></div>
           <div><h3>Automated asset recovery</h3><dl><dt>Question</dt><dd>How do we recover more assets without manual searching?</dd><dt>Shipped</dt><dd>A 0→1 platform that uses predictive clustering and live dashboards to target recovery.</dd></dl></div>
           <div class="metric"><b>+15%</b><span>asset recovery</span></div>
         </article>
         <article class="row">
-          <div class="co"><div class="logo"><img src="img/vi.png" alt="Vista" width="676" height="112" loading="lazy"></div><span class="label">2024–26 · Global</span></div>
+          <div class="co"><div class="logo"><img src="img/vi.webp" alt="Vista" width="676" height="112" loading="lazy"></div><span class="label">2024–26 · Global</span></div>
           <div><h3>Customer identifier usage reporting</h3><dl><dt>Question</dt><dd>Which customer identifiers drive personalization, and where?</dd><dt>Shipped</dt><dd>Site events joined with CDP configuration in Snowflake, reported in Looker by locale, page and customer phase.</dd></dl></div>
           <div class="metric"><b>100%</b><span>visibility into identifier usage, up from 0%</span></div>
         </article>
         <article class="row">
-          <div class="co"><div class="logo"><img src="img/vi.png" alt="Vista" width="676" height="112" loading="lazy"></div><span class="label">2024–26 · Global</span></div>
+          <div class="co"><div class="logo"><img src="img/vi.webp" alt="Vista" width="676" height="112" loading="lazy"></div><span class="label">2024–26 · Global</span></div>
           <div><h3>Personalized product templates</h3><dl><dt>Question</dt><dd>Could we earn more from what we know about each customer's industry?</dd><dt>Shipped</dt><dd>Product templates personalized with industry data from the customer data platform.</dd></dl></div>
           <div class="metric"><b>$3.6M</b><span>annualized gross profit</span></div>
         </article>
         <article class="row">
-          <div class="co"><div class="logo"><img src="img/vi.png" alt="Vista" width="676" height="112" loading="lazy"></div><span class="label">2024–26 · Homepage</span></div>
+          <div class="co"><div class="logo"><img src="img/vi.webp" alt="Vista" width="676" height="112" loading="lazy"></div><span class="label">2024–26 · Homepage</span></div>
           <div><h3>Homepage action panel</h3><dl><dt>Question</dt><dd>How do we get returning customers back to work faster?</dd><dt>Shipped</dt><dd>An interactive panel on the homepage built for returning customers.</dd></dl></div>
           <div class="metric"><b>+26%</b><span>returning-customer conversion</span></div>
         </article>
         <article class="row">
-          <div class="co"><div class="logo full bk"><img src="img/vz.png" alt="Verizon" width="369" height="112" loading="lazy"></div><span class="label">2019–22 · USA</span></div>
+          <div class="co"><div class="logo full bk"><img src="img/vz.webp" alt="Verizon" width="369" height="112" loading="lazy"></div><span class="label">2019–22 · USA</span></div>
           <div><h3>In-house floor-plan platform</h3><dl><dt>Question</dt><dd>Can we stop paying for third-party floor-plan licenses?</dd><dt>Shipped</dt><dd>The roadmap, the 0→1 build and the 1→N scale of an in-house platform for 5G sites.</dd></dl></div>
           <div class="metric"><b>$20M</b><span>license cost removed</span></div>
         </article>
@@ -370,29 +381,29 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <section id="experience" aria-labelledby="h-xp">
     <div class="wrap">
       <div class="sec-head">
-        <h2 id="h-xp">Experience in energy, e&#8209;commerce and telecom</h2>
+        <h2 id="h-xp">Experience in energy, <span class="nw">e-commerce</span> and telecom</h2>
         <p>Three years writing the software at Verizon, an MBA at SPJIMR, then product roles in data and personalization.</p>
       </div>
       <div class="xp">
         <article class="card job">
-          <div class="hd"><div class="logo full bk"><img src="img/ie.png" alt="Indofast Energy" width="253" height="112" loading="lazy"></div><span class="when">Jul 2026 – present<br>Bengaluru</span></div>
+          <div class="hd"><div class="logo full bk"><img src="img/ie.webp" alt="Indofast Energy" width="253" height="112" loading="lazy"></div><span class="when">Jul 2026 – present<br>Bengaluru</span></div>
           <div class="role">Product Manager<span class="now">Now</span></div>
           <p>I lead the 0→1 build of an automated asset recovery platform, from the predictive clustering models to the dashboards the store and audit teams work from.</p>
         </article>
         <article class="card job">
-          <div class="hd"><div class="logo"><img src="img/vi.png" alt="Vista" width="676" height="112" loading="lazy"></div><span class="when">Jun 2024 – Jun 2026</span></div>
+          <div class="hd"><div class="logo"><img src="img/vi.webp" alt="Vista" width="676" height="112" loading="lazy"></div><span class="when">Jun 2024 – Jun 2026</span></div>
           <div class="role">Associate Product Manager</div>
           <p class="team">Customer data, personalization, category pages</p>
           <p>Scaled the enterprise customer data platform for multi-tenant, cross-brand use across Cimpress businesses and owned the personalization roadmap, which lifted personalized impressions 37% year on year. Category-page A/B tests across locales raised conversion by about 5%.</p>
         </article>
         <article class="card job">
-          <div class="hd"><div class="logo full bk"><img src="img/vz.png" alt="Verizon" width="369" height="112" loading="lazy"></div><span class="when">Jul 2019 – Jul 2022<br>Intern Feb – May 2019</span></div>
+          <div class="hd"><div class="logo full bk"><img src="img/vz.webp" alt="Verizon" width="369" height="112" loading="lazy"></div><span class="when">Jul 2019 – Jul 2022<br>Intern Feb – May 2019</span></div>
           <div class="role">Full Stack Developer</div>
           <p class="team">5G Ultra Wideband infrastructure</p>
           <p>Led development of the demand planning, floor-plan and reporting application deployed across 200+ sites to bring 5G Ultra Wideband to 50+ cities. New UI workflows for 22K users made the system 30% faster.</p>
         </article>
         <article class="card job">
-          <div class="hd"><div class="logo"><img src="img/dr.png" alt="Dr. Reddy's Laboratories" width="350" height="112" loading="lazy"></div><span class="when">Sep – Oct 2023</span></div>
+          <div class="hd"><div class="logo"><img src="img/dr.webp" alt="Dr. Reddy's Laboratories" width="350" height="112" loading="lazy"></div><span class="when">Sep – Oct 2023</span></div>
           <div class="role">Product Manager Intern</div>
           <p class="team">Supply assurance</p>
           <p>Found the data integration gaps in supply confirmation and added a confirmation indicator that removed 15+ hours a week of manual Excel work.</p>
@@ -423,7 +434,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
           <li><span class="ic"><svg viewBox="0 0 24 24" role="img" aria-label="Amazon Web Services"><path fill="#232F3E" d="M6.763 10.036c0 .296.032.535.088.71.064.176.144.368.256.576.04.063.056.127.056.183 0 .08-.048.16-.152.24l-.503.335a.383.383 0 0 1-.208.072c-.08 0-.16-.04-.239-.112a2.47 2.47 0 0 1-.287-.375 6.18 6.18 0 0 1-.248-.471c-.622.734-1.405 1.101-2.347 1.101-.67 0-1.205-.191-1.596-.574-.391-.384-.59-.894-.59-1.533 0-.678.239-1.23.726-1.644.487-.415 1.133-.623 1.955-.623.272 0 .551.024.846.064.296.04.6.104.918.176v-.583c0-.607-.127-1.03-.375-1.277-.255-.248-.686-.367-1.3-.367-.28 0-.568.031-.863.103-.295.072-.583.16-.862.272a2.287 2.287 0 0 1-.28.104.488.488 0 0 1-.127.023c-.112 0-.168-.08-.168-.247v-.391c0-.128.016-.224.056-.28a.597.597 0 0 1 .224-.167c.279-.144.614-.264 1.005-.36a4.84 4.84 0 0 1 1.246-.151c.95 0 1.644.216 2.091.647.439.43.662 1.085.662 1.963v2.586zm-3.24 1.214c.263 0 .534-.048.822-.144.287-.096.543-.271.758-.51.128-.152.224-.32.272-.512.047-.191.08-.423.08-.694v-.335a6.66 6.66 0 0 0-.735-.136 6.02 6.02 0 0 0-.75-.048c-.535 0-.926.104-1.19.32-.263.215-.39.518-.39.917 0 .375.095.655.295.846.191.2.47.296.838.296zm6.41.862c-.144 0-.24-.024-.304-.08-.064-.048-.12-.16-.168-.311L7.586 5.55a1.398 1.398 0 0 1-.072-.32c0-.128.064-.2.191-.2h.783c.151 0 .255.025.31.08.065.048.113.16.16.312l1.342 5.284 1.245-5.284c.04-.16.088-.264.151-.312a.549.549 0 0 1 .32-.08h.638c.152 0 .256.025.32.08.063.048.12.16.151.312l1.261 5.348 1.381-5.348c.048-.16.104-.264.16-.312a.52.52 0 0 1 .311-.08h.743c.127 0 .2.065.2.2 0 .04-.009.08-.017.128a1.137 1.137 0 0 1-.056.2l-1.923 6.17c-.048.16-.104.263-.168.311a.51.51 0 0 1-.303.08h-.687c-.151 0-.255-.024-.32-.08-.063-.056-.119-.16-.15-.32l-1.238-5.148-1.23 5.14c-.04.16-.087.264-.15.32-.065.056-.177.08-.32.08zm10.256.215c-.415 0-.83-.048-1.229-.143-.399-.096-.71-.2-.918-.32-.128-.071-.215-.151-.247-.223a.563.563 0 0 1-.048-.224v-.407c0-.167.064-.247.183-.247.048 0 .096.008.144.024.048.016.12.048.2.08.271.12.566.215.878.279.319.064.63.096.95.096.502 0 .894-.088 1.165-.264a.86.86 0 0 0 .415-.758.777.777 0 0 0-.215-.559c-.144-.151-.416-.287-.807-.415l-1.157-.36c-.583-.183-1.014-.454-1.277-.813a1.902 1.902 0 0 1-.4-1.158c0-.335.073-.63.216-.886.144-.255.335-.479.575-.654.24-.184.51-.32.83-.415.32-.096.655-.136 1.006-.136.175 0 .359.008.535.032.183.024.35.056.518.088.16.04.312.08.455.127.144.048.256.096.336.144a.69.69 0 0 1 .24.2.43.43 0 0 1 .071.263v.375c0 .168-.064.256-.184.256a.83.83 0 0 1-.303-.096 3.652 3.652 0 0 0-1.532-.311c-.455 0-.815.071-1.062.223-.248.152-.375.383-.375.71 0 .224.08.416.24.567.159.152.454.304.877.44l1.134.358c.574.184.99.44 1.237.767.247.327.367.702.367 1.117 0 .343-.072.655-.207.926-.144.272-.336.511-.583.703-.248.2-.543.343-.886.447-.36.111-.734.167-1.142.167zM21.698 16.207c-2.626 1.94-6.442 2.969-9.722 2.969-4.598 0-8.74-1.7-11.87-4.526-.247-.223-.024-.527.272-.351 3.384 1.963 7.559 3.153 11.877 3.153 2.914 0 6.114-.607 9.06-1.852.439-.2.814.287.383.607zM22.792 14.961c-.336-.43-2.22-.207-3.074-.103-.255.032-.295-.192-.063-.36 1.5-1.053 3.967-.75 4.254-.399.287.36-.08 2.826-1.485 4.007-.215.184-.423.088-.327-.151.32-.79 1.03-2.57.695-2.994z"/></svg></span>AWS</li>
           <li><span class="ic"><svg viewBox="0 0 24 24" role="img" aria-label="GitHub Actions"><path fill="#2088FF" d="M10.984 13.836a.5.5 0 0 1-.353-.146l-.745-.743a.5.5 0 1 1 .706-.708l.392.391 1.181-1.18a.5.5 0 0 1 .708.707l-1.535 1.533a.504.504 0 0 1-.354.146zm9.353-.147l1.534-1.532a.5.5 0 0 0-.707-.707l-1.181 1.18-.392-.391a.5.5 0 1 0-.706.708l.746.743a.497.497 0 0 0 .706-.001zM4.527 7.452l2.557-1.585A1 1 0 0 0 7.09 4.17L4.533 2.56A1 1 0 0 0 3 3.406v3.196a1.001 1.001 0 0 0 1.527.85zm2.03-2.436L4 6.602V3.406l2.557 1.61zM24 12.5c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3h-2.08a3.503 3.503 0 0 1-3.46 3 3.502 3.502 0 0 1-3.46-3h-.558c-.972 0-1.85-.399-2.482-1.042V17c0 1.654 1.346 3 3 3h.04c.244-1.693 1.7-3 3.46-3 1.93 0 3.5 1.57 3.5 3.5S13.43 24 11.5 24a3.502 3.502 0 0 1-3.46-3H8c-2.206 0-4-1.794-4-4V9.899A5.008 5.008 0 0 1 0 5c0-2.757 2.243-5 5-5s5 2.243 5 5a5.005 5.005 0 0 1-4.952 4.998A2.482 2.482 0 0 0 7.482 12h.558c.244-1.693 1.7-3 3.46-3a3.502 3.502 0 0 1 3.46 3h2.08a3.503 3.503 0 0 1 3.46-3c1.93 0 3.5 1.57 3.5 3.5zm-15 8c0 1.378 1.122 2.5 2.5 2.5s2.5-1.122 2.5-2.5-1.122-2.5-2.5-2.5S9 19.122 9 20.5zM5 9c2.206 0 4-1.794 4-4S7.206 1 5 1 1 2.794 1 5s1.794 4 4 4zm9 3.5c0-1.378-1.122-2.5-2.5-2.5S9 11.122 9 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm9 0c0-1.378-1.122-2.5-2.5-2.5S18 11.122 18 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm-13 8a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm2 0a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm12 0c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3.002c-.007.001-.013.005-.021.005l-.506.017h-.017a.5.5 0 0 1-.016-.999l.506-.017c.018-.002.035.006.052.007A3.503 3.503 0 0 1 20.5 17c1.93 0 3.5 1.57 3.5 3.5zm-1 0c0-1.378-1.122-2.5-2.5-2.5S18 19.122 18 20.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5z"/></svg></span>CI/CD</li>
           <li><span class="ic txt" aria-hidden="true">UI</span>UI development</li>
-          <li><span class="ic txt" aria-hidden="true">μ</span>Microservices</li>
+          <li><span class="ic txt" aria-hidden="true">MS</span>Microservices</li>
         </ul></div>
         <div><h3>AI and workspace</h3><ul>
           <li><span class="ic"><svg viewBox="0 0 24 24" role="img" aria-label="Claude"><path fill="#D97757" d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></span>Claude</li>
@@ -445,39 +456,39 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       </div>
       <div class="cases">
         <a class="card case" href="cases/netflix.pdf" target="_blank" rel="noopener" data-case="netflix">
-          <div class="cover"><img src="img/case-netflix.webp" alt="Netflix India growth case cover" width="1120" height="700" loading="lazy"></div>
+          <div class="cover"><img src="img/case-netflix-560.webp" srcset="img/case-netflix-560.webp 560w, img/case-netflix.webp 1120w" sizes="(max-width:640px) calc(100vw - 32px), (max-width:900px) calc(50vw - 40px), 380px" alt="Netflix India growth case cover" width="560" height="350" loading="lazy" decoding="async"></div>
           <div class="body"><span class="tag">Growth · Streaming · IIM-A 2nd runner-up</span><h3>Netflix: new audiences in India</h3><p>A 45+ user survey found 60% wanted live sports. The bet: live sports and regional shows with watch parties, scored with RICE.</p><span class="go"><span>Read the case (PDF)</span></span></div>
         </a>
         <a class="card case" href="cases/mmt.pdf" target="_blank" rel="noopener" data-case="mmt">
-          <div class="cover"><img src="img/case-mmt.webp" alt="MakeMyTrip case problem and pain-point page" width="1120" height="700" loading="lazy"></div>
+          <div class="cover"><img src="img/case-mmt-560.webp" srcset="img/case-mmt-560.webp 560w, img/case-mmt.webp 1120w" sizes="(max-width:640px) calc(100vw - 32px), (max-width:900px) calc(50vw - 40px), 380px" alt="MakeMyTrip case problem and pain-point page" width="560" height="350" loading="lazy" decoding="async"></div>
           <div class="body"><span class="tag">Offline to online · Travel · National finalist</span><h3>MakeMyTrip: hotel bookings online</h3><p>Under 20% of hotel bookings happen online. NegotiaStay lets Tier-2 and Tier-3 travellers bid and hotels counter.</p><span class="go"><span>Read the case (PDF)</span></span></div>
         </a>
         <a class="card case" href="cases/airtel.pdf" target="_blank" rel="noopener" data-case="airtel">
-          <div class="cover"><img src="img/case-airtel.webp" alt="Airtel Xstream Play Watch Together cover" width="1120" height="700" loading="lazy"></div>
+          <div class="cover"><img src="img/case-airtel-560.webp" srcset="img/case-airtel-560.webp 560w, img/case-airtel.webp 1120w" sizes="(max-width:640px) calc(100vw - 32px), (max-width:900px) calc(50vw - 40px), 380px" alt="Airtel Xstream Play Watch Together cover" width="560" height="350" loading="lazy" decoding="async"></div>
           <div class="body"><span class="tag">Engagement · OTT</span><h3>Airtel Xstream: Watch Together</h3><p>Synced playback in a party room to lift DAU/MAU, with a 4-week randomized test and MoSCoW scope.</p><span class="go"><span>Read the case (PDF)</span></span></div>
         </a>
         <a class="card case" href="cases/emergent.pdf" target="_blank" rel="noopener" data-case="emergent">
-          <div class="cover"><img src="img/case-emergent.webp" alt="Emergent paid subscriptions case first page" width="1120" height="700" loading="lazy"></div>
+          <div class="cover"><img src="img/case-emergent-560.webp" srcset="img/case-emergent-560.webp 560w, img/case-emergent.webp 1120w" sizes="(max-width:640px) calc(100vw - 32px), (max-width:900px) calc(50vw - 40px), 380px" alt="Emergent paid subscriptions case first page" width="560" height="350" loading="lazy" decoding="async"></div>
           <div class="body"><span class="tag">Monetization · AI builder</span><h3>Emergent: more paid subscriptions</h3><p>Pay-per-use credits and custom add-ons so users can try before they commit, measured by activation then conversion.</p><span class="go"><span>Read the case (PDF)</span></span></div>
         </a>
         <a class="card case" href="cases/paytm.pdf" target="_blank" rel="noopener" data-case="paytm">
-          <div class="cover"><img src="img/case-paytm.webp" alt="Paytm mobile recharge case cover" width="1120" height="700" loading="lazy"></div>
+          <div class="cover"><img src="img/case-paytm-560.webp" srcset="img/case-paytm-560.webp 560w, img/case-paytm.webp 1120w" sizes="(max-width:640px) calc(100vw - 32px), (max-width:900px) calc(50vw - 40px), 380px" alt="Paytm mobile recharge case cover" width="560" height="350" loading="lazy" decoding="async"></div>
           <div class="body"><span class="tag">Conversion · Fintech · SPJIMR</span><h3>Paytm: fixing the recharge funnel</h3><p>Only 35% of bill-pay visitors finish a payment. PayExpress adds single-tap pay with the best coupon applied.</p><span class="go"><span>Read the case (PDF)</span></span></div>
         </a>
         <a class="card case" href="cases/stockswipe.pdf" target="_blank" rel="noopener" data-case="stockswipe">
-          <div class="cover"><img src="img/case-stockswipe.webp" alt="StockSwipe pitch deck cover" width="1120" height="700" loading="lazy"></div>
+          <div class="cover"><img src="img/case-stockswipe-560.webp" srcset="img/case-stockswipe-560.webp 560w, img/case-stockswipe.webp 1120w" sizes="(max-width:640px) calc(100vw - 32px), (max-width:900px) calc(50vw - 40px), 380px" alt="StockSwipe pitch deck cover" width="560" height="350" loading="lazy" decoding="async"></div>
           <div class="body"><span class="tag">0→1 · Fintech · Venture pitch</span><h3>StockSwipe</h3><p>Swipe through stock picks matched to your goals and risk, linked to your broker, at ₹999 a year.</p><span class="go"><span>Read the case (PDF)</span></span></div>
         </a>
         <a class="card case" href="cases/shoponspot.pdf" target="_blank" rel="noopener" data-case="shoponspot">
-          <div class="cover"><img src="img/case-shoponspot.webp" alt="ShopOnSpot pitch deck cover" width="1120" height="700" loading="lazy"></div>
+          <div class="cover"><img src="img/case-shoponspot-560.webp" srcset="img/case-shoponspot-560.webp 560w, img/case-shoponspot.webp 1120w" sizes="(max-width:640px) calc(100vw - 32px), (max-width:900px) calc(50vw - 40px), 380px" alt="ShopOnSpot pitch deck cover" width="560" height="350" loading="lazy" decoding="async"></div>
           <div class="body"><span class="tag">0→1 · Commerce · Venture pitch</span><h3>ShopOnSpot</h3><p>A browser extension that tags products in a playing video and links to the store, paid per sponsored click.</p><span class="go"><span>Read the case (PDF)</span></span></div>
         </a>
         <a class="card case" href="cases/mallorama.pdf" target="_blank" rel="noopener" data-case="mallorama">
-          <div class="cover"><img src="img/case-mallorama.webp" alt="Mallorama product concept cover" width="1120" height="700" loading="lazy"></div>
+          <div class="cover"><img src="img/case-mallorama-560.webp" srcset="img/case-mallorama-560.webp 560w, img/case-mallorama.webp 1120w" sizes="(max-width:640px) calc(100vw - 32px), (max-width:900px) calc(50vw - 40px), 380px" alt="Mallorama product concept cover" width="560" height="350" loading="lazy" decoding="async"></div>
           <div class="body"><span class="tag">Retail · AR · Product concept</span><h3>Mallorama</h3><p>An AR smart mirror for virtual try-on across every store in a mall, with a QR wishlist of offers.</p><span class="go"><span>Read the case (PDF)</span></span></div>
         </a>
         <a class="card case" href="cases/travelsite.pdf" target="_blank" rel="noopener" data-case="travelsite">
-          <div class="cover"><img src="img/case-travelsite.webp" alt="TravelSite case cover" width="1120" height="700" loading="lazy"></div>
+          <div class="cover"><img src="img/case-travelsite-560.webp" srcset="img/case-travelsite-560.webp 560w, img/case-travelsite.webp 1120w" sizes="(max-width:640px) calc(100vw - 32px), (max-width:900px) calc(50vw - 40px), 380px" alt="TravelSite case cover" width="560" height="350" loading="lazy" decoding="async"></div>
           <div class="body"><span class="tag">Acquisition · Travel · SPJIMR</span><h3>TravelSite: group stays and guides</h3><p>Compare hostels and homestays for groups, plus a marketplace for India's 3,500+ licensed regional guides.</p><span class="go"><span>Read the case (PDF)</span></span></div>
         </a>
       </div>
@@ -496,8 +507,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         </div>
         <div>
           <h3 class="col">Education</h3>
-          <article class="card school"><div class="logo full pu"><img src="img/sp.png" alt="SPJIMR" width="253" height="112" loading="lazy"></div><div><b>MBA, Information Management and Finance</b><span>SP Jain Institute of Management and Research · 2022–2024</span></div></article>
-          <article class="card school"><div class="logo"><img src="img/srm.png" alt="SRM Institute of Science and Technology" width="275" height="112" loading="lazy"></div><div><b>B.Tech, Computer Science and Engineering</b><span>SRM Institute of Science and Technology · 2015–2019</span></div></article>
+          <article class="card school"><div class="logo full pu"><img src="img/sp.webp" alt="SPJIMR" width="253" height="112" loading="lazy"></div><div><b>MBA, Information Management and Finance</b><span>SP Jain Institute of Management and Research · 2022–2024</span></div></article>
+          <article class="card school"><div class="logo"><img src="img/srm.webp" alt="SRM Institute of Science and Technology" width="275" height="112" loading="lazy"></div><div><b>B.Tech, Computer Science and Engineering</b><span>SRM Institute of Science and Technology · 2015–2019</span></div></article>
         </div>
       </div>
     </div>
